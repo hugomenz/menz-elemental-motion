@@ -1,0 +1,17 @@
+{
+  "name": "menz-elemental-motion-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Angular elemental motion proof of concept",
+  "license": "MIT",
+  "scripts": {
+    "dev": "npm --prefix angular-demo run start -- --host 127.0.0.1 --port 4313",
+    "build:lib": "npm --prefix angular-demo run ng -- build elemental-motion",
+    "build:demo": "npm --prefix angular-demo run ng -- build elemental-demo --base-href /menz-elemental-motion/",
+    "build": "npm run build:lib && npm run build:demo",
+    "check": "npm run build && npm pack --dry-run ./angular-demo/dist/elemental-motion --cache .npm-cache"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}
