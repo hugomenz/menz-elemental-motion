@@ -1,0 +1,22 @@
+{
+  "name": "@hugomenz/material-effects",
+  "version": "0.0.0",
+  "private": true,
+  "description": "CSS material effects proof of concept",
+  "license": "MIT",
+  "exports": {
+    "./effects.css": "./src/effects.css"
+  },
+  "files": [
+    "src/effects.css",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "test": "node --check demo/demo.js && node --test tests/server.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

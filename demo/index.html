@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Prueba interactiva de siete materiales CSS para bordes animados, loaders y estados de interacción.">
+    <title>Material Effects — prueba interactiva</title>
+    <link rel="stylesheet" href="../src/effects.css">
+    <link rel="stylesheet" href="./demo.css">
+    <script type="module" src="./demo.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="./" aria-label="Material Effects, inicio"><span class="wordmark-symbol" aria-hidden="true">M<span>✳</span></span><span>Material Effects</span></a>
+      <span class="version-tag">Proof of concept · v0</span>
+    </header>
+
+    <main class="shell">
+      <section class="preview-column" aria-labelledby="page-title">
+        <div class="intro">
+          <div>
+            <p class="eyebrow">CSS / INTERACTION STUDY</p>
+            <h1 id="page-title">Siete materias. <span>Un sistema de efectos.</span></h1>
+            <p class="intro-copy">Elige una materia y prueba su borde, su sombra, el hover, el clic y tres formas de carga.</p>
+          </div>
+          <p class="intro-index" aria-hidden="true">01 — 07</p>
+        </div>
+
+        <div id="preview" class="matter" data-material="light" data-edge="on" data-shadow="on" data-motion="on">
+          <div class="preview-stage">
+            <article class="matter-surface specimen-card" aria-labelledby="material-name">
+              <div class="specimen-inner">
+                <div class="specimen-top"><span class="specimen-mark" aria-hidden="true">✳</span><span id="material-count">01 / 07</span></div>
+                <div class="specimen-heading"><p class="stage-label">MATERIA SELECCIONADA</p><h2 id="material-name">Luz</h2><p id="material-description">Halo cálido y brillo dorado.</p></div>
+                <div class="active-loader"><span class="stage-label">LOADER SELECCIONADO</span><span id="sample-loader" class="matter-loader matter-loader--ring" aria-hidden="true"></span></div>
+                <div class="action-row">
+                  <button id="preview-action" class="matter-surface matter-button action-button" type="button"><span>Probar clic y carga <span aria-hidden="true">↗</span></span></button>
+                  <button id="simulate-error" class="text-button" type="button">Simular error</button>
+                </div>
+                <p id="action-status" class="action-status" data-state="ready" role="status" aria-live="polite">Listo para probar.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="loader-gallery" aria-label="Tres variantes de loader">
+            <div class="loader-tile"><span class="matter-loader matter-loader--ring" aria-hidden="true"></span><span>Anillo</span></div>
+            <div class="loader-tile"><span class="matter-loader matter-loader--dots" aria-hidden="true"></span><span>Puntos</span></div>
+            <div class="loader-tile"><span class="matter-loader matter-loader--bar" aria-hidden="true"></span><span>Barra</span></div>
+          </div>
+        </div>
+
+        <section class="code-panel" aria-labelledby="code-title">
+          <div class="code-heading"><div><p class="eyebrow">PARA DESARROLLADORES</p><h2 id="code-title">Usa esta combinación</h2></div><button id="copy-code" class="copy-button" type="button">Copiar código</button></div>
+          <pre><code id="code-snippet"></code></pre>
+          <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite">CSS reutilizable en <code>src/effects.css</code>. Sin dependencias en runtime.</p>
+        </section>
+      </section>
+
+      <aside class="controls" aria-label="Configurar la prueba">
+        <div class="controls-heading"><p class="eyebrow">CONFIGURACIÓN</p><h2>Ajusta el efecto</h2><p>Los cambios se reflejan en la vista previa y en el código.</p></div>
+        <fieldset class="material-list">
+          <legend>01 / Materia</legend>
+          <label class="material-option" data-swatch="light"><input type="radio" name="material" value="light" checked><span class="material-swatch" aria-hidden="true"></span><span>Luz</span><span class="option-number">01</span></label>
+          <label class="material-option" data-swatch="fire"><input type="radio" name="material" value="fire"><span class="material-swatch" aria-hidden="true"></span><span>Fuego</span><span class="option-number">02</span></label>
+          <label class="material-option" data-swatch="water"><input type="radio" name="material" value="water"><span class="material-swatch" aria-hidden="true"></span><span>Agua</span><span class="option-number">03</span></label>
+          <label class="material-option" data-swatch="ice"><input type="radio" name="material" value="ice"><span class="material-swatch" aria-hidden="true"></span><span>Hielo</span><span class="option-number">04</span></label>
+          <label class="material-option" data-swatch="electric"><input type="radio" name="material" value="electric"><span class="material-swatch" aria-hidden="true"></span><span>Electricidad</span><span class="option-number">05</span></label>
+          <label class="material-option" data-swatch="nature"><input type="radio" name="material" value="nature"><span class="material-swatch" aria-hidden="true"></span><span>Naturaleza</span><span class="option-number">06</span></label>
+          <label class="material-option" data-swatch="metal"><input type="radio" name="material" value="metal"><span class="material-swatch" aria-hidden="true"></span><span>Metal</span><span class="option-number">07</span></label>
+        </fieldset>
+        <div class="control-section"><label class="section-label" for="loader-choice">02 / Loader principal</label><select id="loader-choice"><option value="ring">Anillo</option><option value="dots">Puntos</option><option value="bar">Barra</option></select></div>
+        <fieldset class="effect-list"><legend>03 / Capas</legend><label><span>Borde animado</span><input id="edge-toggle" type="checkbox" checked></label><label><span>Sombra</span><input id="shadow-toggle" type="checkbox" checked></label><label><span>Movimiento</span><input id="motion-toggle" type="checkbox" checked></label></fieldset>
+        <p class="controls-note">La preferencia del sistema para reducir movimiento siempre tiene prioridad. Esta prueba no envía datos ni ejecuta una acción real.</p>
+      </aside>
+    </main>
+    <footer class="footer"><span>Material Effects / POC</span><span>CSS reutilizable · Estados simulados · 2026</span></footer>
+  </body>
+</html>
