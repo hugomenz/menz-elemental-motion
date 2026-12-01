@@ -20,6 +20,7 @@ Developers reviewing a small Angular proof of concept. The effects are the objec
 ## Accepted
 - `slop-gradient`: the violet segmented gradient belongs only to the named Electric edge effect. It represents the arc motion, not page branding or a generic hero.
 - `status-dot`: the three dots are the explicitly labeled Dots loader, not decorative status dots.
+- `glow-shadow`: localized glow belongs to the actual Light source, Fire heat, Electric discharge and reflective Ice study. It carries the selected physical effect inside the specimen, not a generic page decoration. Water droplets use only a small highlight.
 
 ## Boundary
 - Run, completion and error in the demo are local simulations; no external service action is implied.

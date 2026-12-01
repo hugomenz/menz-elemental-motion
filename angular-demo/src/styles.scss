@@ -61,9 +61,12 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 .element-choice.is-active::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--choice-color); }
 .element-choice:focus-visible { z-index: 1; }
 
-.preview em-surface { min-height: 390px; padding: 39px 44px 26px; }
+.preview em-surface { min-height: 390px; padding: 30px 44px 26px; }
+.preview-stage { display: grid; grid-template-columns: minmax(210px, .75fr) minmax(0, 1.25fr); align-items: center; min-height: 244px; margin-bottom: 20px; }
+.preview-title { position: relative; z-index: 1; }
 .preview-head { color: var(--em-accent); font-size: 13px; font-weight: 580; }
-.preview h2 { margin: 25px 0 39px; color: #f6f7f3; font-size: clamp(56px, 7vw, 88px); font-weight: 590; line-height: 1; letter-spacing: -.06em; }
+.preview h2 { margin: 25px 0 0; color: #f6f7f3; font-size: clamp(56px, 7vw, 88px); font-weight: 590; line-height: 1; letter-spacing: -.06em; }
+.preview-stage em-scene { min-width: 0; }
 .components { display: grid; grid-template-columns: minmax(180px, 1.3fr) repeat(2, minmax(90px, .7fr)) minmax(150px, 1fr); align-items: end; gap: 24px; padding-bottom: 26px; border-bottom: 1px solid #364041; }
 .button-sample, .loader-sample { display: flex; flex-direction: column; align-items: flex-start; gap: 17px; min-width: 0; }
 .sample-label { color: #aeb8b3; font-size: 12px; }
@@ -90,6 +93,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 
 @media (max-width: 850px) {
   .shell { padding-top: 32px; }
+  .preview-stage { grid-template-columns: minmax(155px, .7fr) minmax(0, 1.3fr); min-height: 210px; }
   .components { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bar-sample { grid-column: 1 / -1; gap: 14px; padding-bottom: 0; }
   .bar-sample em-progress { width: 100%; max-width: 300px; }
@@ -105,7 +109,9 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
   .element-choice:nth-child(n + 4) { grid-column: span 3; }
   .element-choice { min-height: 53px; padding: 12px 4px; font-size: 12px; }
   .preview em-surface { min-height: 0; padding: 23px 20px 13px; }
-  .preview h2 { margin: 22px 0 31px; font-size: clamp(47px, 13vw, 66px); }
+  .preview-stage { display: flex; flex-direction: column; align-items: stretch; min-height: 0; margin-bottom: 20px; }
+  .preview h2 { margin: 16px 0 0; font-size: clamp(47px, 13vw, 66px); }
+  .preview-stage em-scene { height: 155px; margin: -4px -10px -8px; }
   .components { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 27px 18px; }
   .button-sample { grid-column: 1 / -1; }
   .bar-sample { grid-column: 1 / -1; }
