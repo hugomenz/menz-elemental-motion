@@ -1,5 +1,6 @@
 import { Component, OnDestroy, computed, signal } from '@angular/core';
 import { EmVfxAnchorDirective, EmVfxStageComponent, type ElementalElement, type VfxPreset } from '@hugomenz/elemental-motion';
+import { CODE_TABS, usageCode, type CodeTab } from './usage-snippets';
 
 const ELEMENTS: ReadonlyArray<{ id: ElementalElement; name: string; ready: boolean }> = [
   { id: 'fire', name: 'Fire', ready: true },
@@ -14,7 +15,10 @@ const ELEMENTS: ReadonlyArray<{ id: ElementalElement; name: string; ready: boole
 @Component({ selector: 'app-root', imports: [EmVfxAnchorDirective, EmVfxStageComponent], templateUrl: './app.html' })
 export class App implements OnDestroy {
   readonly elements = ELEMENTS;
+  readonly codeTabs = CODE_TABS;
   readonly element = signal<ElementalElement>('fire');
+  readonly codeTab = signal<CodeTab>('ts');
+  readonly copyStatus = signal('');
   readonly motion = signal(true);
   readonly intensity = signal(0.8);
   readonly forceWebGL = signal(false);
@@ -30,6 +34,7 @@ export class App implements OnDestroy {
     const element = this.element();
     return element === 'fire' || element === 'water' || element === 'light' ? element : null;
   });
+  readonly code = computed(() => usageCode(this.codeTab(), this.preset() ?? 'fire'));
   private readonly onHistoryChange = () => this.readUrl();
 
   constructor() {
@@ -80,6 +85,35 @@ export class App implements OnDestroy {
     this.message.set(`Radio option ${value.toUpperCase()} selected.`);
   }
 
+  selectCodeTab(tab: CodeTab): void {
+    if (this.codeTab() === tab) return;
+    this.codeTab.set(tab);
+    this.copyStatus.set('');
+    this.writeUrl();
+  }
+
+  onCodeTabKeydown(event: KeyboardEvent, tab: CodeTab): void {
+    const current = CODE_TABS.findIndex((item) => item.id === tab);
+    let next = current;
+    if (event.key === 'ArrowRight') next = (current + 1) % CODE_TABS.length;
+    else if (event.key === 'ArrowLeft') next = (current - 1 + CODE_TABS.length) % CODE_TABS.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = CODE_TABS.length - 1;
+    else return;
+    event.preventDefault();
+    this.selectCodeTab(CODE_TABS[next].id);
+    (event.currentTarget as HTMLElement).parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
+  }
+
+  async copyCode(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(this.code());
+      this.copyStatus.set(`Copied ${this.codeTab().toUpperCase()}.`);
+    } catch {
+      this.copyStatus.set('Copy unavailable. Select the code to copy it.');
+    }
+  }
+
   record(stage: EmVfxStageComponent): void {
     if (this.recording() || stage.backend() === 'static' || stage.backend() === 'initializing') return;
     if (this.recordingUrl()) URL.revokeObjectURL(this.recordingUrl()!);
@@ -112,17 +146,20 @@ export class App implements OnDestroy {
   private readUrl(): void {
     const params = new URLSearchParams(location.search);
     this.element.set(ELEMENTS.find((item) => item.id === params.get('element'))?.id ?? 'fire');
+    this.codeTab.set(CODE_TABS.find((item) => item.id === params.get('code'))?.id ?? 'ts');
     this.motion.set(params.get('motion') !== 'off');
     const intensity = Number(params.get('intensity'));
     this.intensity.set(params.has('intensity') && Number.isFinite(intensity) ? Math.min(1, Math.max(0, intensity)) : 0.8);
     this.forceWebGL.set(params.get('backend') === 'webgl2');
     this.debug.set(params.get('debug') === '1');
     this.message.set('');
+    this.copyStatus.set('');
   }
 
   private writeUrl(replace = false): void {
     const params = new URLSearchParams();
     params.set('element', this.element());
+    if (this.codeTab() !== 'ts') params.set('code', this.codeTab());
     if (!this.motion()) params.set('motion', 'off');
     if (this.intensity() !== 0.8) params.set('intensity', String(this.intensity()));
     if (this.forceWebGL()) params.set('backend', 'webgl2');

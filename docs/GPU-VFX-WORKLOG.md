@@ -2,6 +2,12 @@
 
 Status: working local prototype on a review branch. Visual direction and publication require Hugo's review.
 
+## Angular usage example, 2026-12-01
+
+The local demo now shows TS, HTML and optional SCSS in keyboard-operable tabs. Each tab has a copy action, and the TS example reflects the selected Fire/Water/Light effect. The stage now provides minimum height and a basic layout for projected native controls so a consumer needs no SCSS for the effect. The application remains responsible for its own native-control appearance. The demo retains its specimen layout as an explicit override.
+
+`npm run check` passed after this change. Local production-preview checks covered the tab keyboard controls, direct URLs, Back/Forward, the copy confirmation, a Water TS example, no new console errors and widths 375/768/1280/1920 CSS px without document overflow. No separate consumer app was created to test the default stage layout visually. No deployment or merge occurred.
+
 ## Native control iteration, 2026-12-01
 
 Hugo asked for component-level reactions, more credible fire/water/light, and a quieter review page. The current demo projects a native button, checkbox and two radio options into the GPU stage. Activation on each target triggers the selected element: Fire releases an ember/ash burst into rising flame and smoke, Water emits an expanding wave and droplets, and Light flashes and changes local illumination. The shader layers no longer draw a rectangular fire edge. Recording and backend controls are available only with `?debug=1` for testing.

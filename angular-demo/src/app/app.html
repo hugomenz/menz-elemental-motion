@@ -67,4 +67,26 @@
     <label class="motion-control"><input type="checkbox" [checked]="motion()" (change)="setMotion($event)"> Motion</label>
     <label class="intensity-control">Intensity <input type="range" min="0" max="1" step="0.05" [value]="intensity()" (input)="setIntensity($event)"></label>
   </div>
+
+  @if (preset()) {
+    <section class="usage" aria-labelledby="usage-title">
+      <div class="usage-heading">
+        <h2 id="usage-title">Use in Angular</h2>
+        <div class="copy-actions">
+          <span role="status" aria-live="polite">{{ copyStatus() }}</span>
+          <button type="button" class="copy-code" [attr.aria-label]="'Copy ' + codeTab().toUpperCase() + ' example'" (click)="copyCode()">Copy</button>
+        </div>
+      </div>
+      <div class="code-tabs" role="tablist" aria-label="Example files">
+        @for (file of codeTabs; track file.id) {
+          <button type="button" role="tab" class="code-tab" [id]="'code-tab-' + file.id"
+            [attr.aria-selected]="codeTab() === file.id" [attr.tabindex]="codeTab() === file.id ? 0 : -1"
+            aria-controls="code-panel" (click)="selectCodeTab(file.id)" (keydown)="onCodeTabKeydown($event, file.id)">{{ file.label }}</button>
+        }
+      </div>
+      <div id="code-panel" class="code-panel" role="tabpanel" [attr.aria-labelledby]="'code-tab-' + codeTab()" tabindex="0">
+        <pre><code>{{ code() }}</code></pre>
+      </div>
+    </section>
+  }
 </main>

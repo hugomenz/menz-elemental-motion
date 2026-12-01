@@ -7,6 +7,7 @@ Visits: on.
 ## Top tasks
 1. Select Fire, Water or Light and inspect the GPU effect on a native button, checkbox and two radio options.
 2. Try pointer/keyboard activation and motion off. Use the `?debug=1` capture and WebGL2 controls only when testing.
+3. Copy a TS, HTML or optional SCSS usage example for the selected effect.
 
 ## Users and context
 Developers reviewing a small Angular proof of concept. The effects are the object of review; the demo actions are local simulations.

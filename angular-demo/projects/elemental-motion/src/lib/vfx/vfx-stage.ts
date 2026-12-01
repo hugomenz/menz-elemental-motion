@@ -22,8 +22,36 @@ export type VfxTargetKind = 'button' | 'checkbox' | 'radio' | 'surface';
 /** A scoped GPU canvas. Project native HTML controls into this host. */
 @Component({
   selector: 'em-vfx-stage',
-  template: '<canvas #canvas class="em-vfx-canvas" aria-hidden="true"></canvas><ng-content />',
-  styles: [':host { display: block; position: relative; isolation: isolate; } .em-vfx-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }'],
+  template: '<canvas #canvas class="em-vfx-canvas" aria-hidden="true"></canvas><div class="em-vfx-content"><ng-content /></div>',
+  styles: [`
+    :host {
+      box-sizing: border-box;
+      display: block;
+      min-height: 20rem;
+      position: relative;
+      isolation: isolate;
+    }
+    .em-vfx-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .em-vfx-content {
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-around;
+      gap: 1.25rem;
+      min-height: 20rem;
+      padding: 9rem 1.25rem 2rem;
+      position: relative;
+      z-index: 1;
+    }
+  `],
   host: { 'class': 'em-vfx-stage', '[attr.data-backend]': 'backend()', '(pointermove)': 'stagePointer($event)' },
 })
 export class EmVfxStageComponent implements AfterViewInit, OnChanges {
