@@ -1,60 +1,22 @@
-# Elemental Motion
+# Elemental Motion Angular package
 
-**Built and testable proof of concept.** Seven visual effects for small Angular interfaces. Light casts a radiating glow; Fire has moving flames, smoke, embers and ash; Water has layered waves, falling drops, ripples and splashes. Ice grows frost around a crystal; Electric flashes along forked bolts; Nature grows branches and leaves; Metal catches a moving reflection. Each element also changes the surface edge, button feedback and three loader forms. The library uses standalone Angular components and directives, SVG and CSS, without Angular Material or image assets.
-
-[Interactive demo](https://hugomenz.github.io/menz-elemental-motion/) · [Source](https://github.com/hugomenz/menz-elemental-motion)
-
-## Run locally
-
-Requires Node.js 22.12 or newer.
-
-```sh
-npm ci --prefix angular-demo --legacy-peer-deps
-npm run build:lib
-npm run dev
-```
-
-Open `http://127.0.0.1:4313/`. The demo's run, complete and error states are simulated locally. It makes no service request.
-
-## Angular API
-
-The standalone library lives in `angular-demo/projects/elemental-motion`. It exports a theme directive, an optional element scene, a projected surface component, a button directive, and three loader components. Import `@hugomenz/elemental-motion/styles.css` once as a global stylesheet. A local package tarball can be built with `npm pack ./angular-demo/dist/elemental-motion` after `npm run build:lib`. The package has not been published to npm.
+Experimental real-time GPU VFX for native Angular controls. The review scope is fire, water and light. The four other element identifiers and the previous SVG/CSS exports remain for compatibility; they are not GPU presets. Visual approval and npm publication are pending.
 
 ```ts
-import {
-  EmButtonDirective, EmDotsComponent, EmProgressComponent,
-  EmSceneComponent, EmSpinnerComponent, EmSurfaceComponent, EmThemeDirective,
-} from '@hugomenz/elemental-motion';
+import { EmVfxAnchorDirective, EmVfxStageComponent } from '@hugomenz/elemental-motion';
 
 @Component({
-  imports: [
-    EmButtonDirective, EmDotsComponent, EmProgressComponent,
-    EmSceneComponent, EmSpinnerComponent, EmSurfaceComponent, EmThemeDirective,
-  ],
+  imports: [EmVfxAnchorDirective, EmVfxStageComponent],
   template: `
-    <section emTheme="water" [emEdge]="true" [emShadow]="true" [emMotion]="true">
-      <em-surface>
-        <em-scene element="water" />
-        <button emButton type="button">Run sample</button>
-        <em-spinner label="Loading" />
-        <em-dots label="Loading" />
-        <em-progress label="Loading" />
-      </em-surface>
-    </section>
+    <em-vfx-stage effect="water" [motion]="true" [intensity]="0.8">
+      <button type="button" emVfxAnchor="button" (click)="run()">Run</button>
+      <label><input type="checkbox" emVfxAnchor="checkbox"> Enabled</label>
+    </em-vfx-stage>
   `,
 })
 export class Example {}
 ```
 
-`emTheme` and the optional `em-scene` `element` input accept `light`, `fire`, `water`, `ice`, `electric`, `nature`, or `metal`. Keep their values in sync. `emEdge`, `emShadow`, and `emMotion` are optional booleans. The scene is decorative and hidden from assistive technology; the host app supplies its own visible element name, button actions, loading state and error handling. Each loader accepts a text `label` for assistive technology. Animations stop under `prefers-reduced-motion: reduce` and when `emMotion` is false, while the element shapes remain visible.
+The stage has a minimum height and a basic responsive layout with room for effects above projected controls. The VFX needs no SCSS from its consumer. Native controls keep their own appearance unless the application styles them. One transparent renderer serves the stage; the canvas does not receive pointer events. `emVfxAnchor` accepts `button`, `checkbox`, `radio` and `surface`. The GPU material is an explicit proxy for each projected control and does not capture or light arbitrary DOM. The stage currently preallocates four GPU control layers. It reports `backend` and `error` signals. It uses Three.js `0.187.0`, with WebGPU first and a WebGL2 fallback. Static native controls remain usable if initialization fails. Motion pauses under `prefers-reduced-motion` or `[motion]="false"`.
 
-## Verify
-
-```sh
-npm ci --prefix angular-demo --legacy-peer-deps
-npm run check
-```
-
-`check` builds the Angular library and demo, then inspects the package contents. This POC does not promise compatibility beyond the declared Angular 21 peer dependency, a production workflow, or an npm release.
-
-MIT licensed. The visuals and demo data are synthetic.
+The package has Angular 21 and Three.js peer dependencies. It is a local review build, not a published npm release. The previous `styles.css` asset belongs only to the legacy CSS/SVG components and is not required for `em-vfx-stage`.

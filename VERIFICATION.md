@@ -1,5 +1,13 @@
 # Elemental Motion verification — 2026-12-01
 
+## GPU native-control review branch — 2026-12-01 (current review scope)
+
+The current unpublished `codex/G-009-elemental-gpu-vfx` branch adds a transparent Three.js stage for Fire, Water and Light on a native button, checkbox and two radio options. Each activation triggers its material response. The normal demo keeps recording and backend labels hidden; `?debug=1` exposes test controls. Four other elements remain marked Later. The SVG/CSS verification below describes the earlier published version and does not establish approval of this GPU revision.
+
+`npm run check` passed for this revision: Angular library and production demo builds plus package dry run. The local production preview on port 4314 was visually inspected for all three effects and button activation. Forced WebGL2 Fire reported `webgl2` and showed no new console warning/error. A fresh 375 CSS px browser tab checked the final mobile layout, no document overflow and checkbox activation. The real browser canvas captures and technical limits are in [current review evidence](review-evidence/2026-12-01-native-controls-v2/REVIEW.md). No runtime FPS profile or physical GPU model was obtained.
+
+Hugo's visual approval is pending. No merge, Pages deployment or npm publication was made.
+
 ## Physical effects correction — 2026-12-01
 
 Hugo found that the first public version changed colors and borders without visibly representing the named elements. The new local Angular package adds optional `EmSceneComponent`: Light radiance; Fire flames, smoke, embers and ash; Water waves, drops, ripples and splashes; Ice crystal and frost; Electric forked bolts; Nature branches and leaves; Metal brushed plate and reflection. Spinner shapes, dot shapes and pressed button feedback now vary by element. The existing controls and URLs remain.

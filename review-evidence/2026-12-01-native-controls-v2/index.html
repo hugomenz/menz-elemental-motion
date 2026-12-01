@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elemental Motion — native control recordings</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; background: #101512; color: #e9eee9; }
+    body { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    p { margin: 0 0 18px; color: #bbc6bc; }
+    section { margin-top: 40px; }
+    video { display: block; width: 100%; background: #171d19; }
+    a { color: #d7ebdc; }
+    a:focus-visible { outline: 3px solid #e6f4ea; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <h1>Elemental Motion — native control study</h1>
+  <p>Unedited captures from the local GPU canvas. The dark backing makes the transparent pixels readable. Native HTML labels and the pointer are outside the canvas; use the interactive prototype to judge their alignment. Visual approval is pending.</p>
+  <main>
+    <section><h2>Fire</h2><video controls preload="metadata" playsinline aria-label="Fire canvas recording" src="fire-canvas.webm"></video><p>Combustion and rising smoke on native controls; clicks release embers and ash.</p></section>
+    <section><h2>Water</h2><video controls preload="metadata" playsinline aria-label="Water canvas recording" src="water-canvas.webm"></video><p>Moving liquid, drips, impact waves and outward spray on button, checkbox and radio.</p></section>
+    <section><h2>Light</h2><video controls preload="metadata" playsinline aria-label="Light canvas recording" src="light-canvas.webm"></video><p>Moving source and activation flashes on native controls.</p></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elemental Motion — GPU recording review</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; background: #191f1d; color: #e9ece9; }
+    body { max-width: 1000px; margin: 0 auto; padding: 28px 20px 60px; }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    p { margin: 0 0 18px; color: #bac6be; }
+    section { margin-top: 36px; }
+    video { display: block; width: 100%; aspect-ratio: 1323 / 587; background: #191f1d; }
+    a { color: #d7ebdc; }
+  </style>
+</head>
+<body>
+  <h1>Elemental Motion — GPU recordings</h1>
+  <p>Unedited WebGPU canvas captures from the local production build. WebM preserves alpha; this viewer supplies the same dark backing as the demo. Native HTML labels and the browser pointer are outside the canvas. Visual approval is pending.</p>
+  <main>
+    <section><h2>Fire</h2><video controls preload="metadata" playsinline aria-label="Fire GPU capture" src="fire-canvas.webm"></video><p>Three native button clicks at different horizontal positions: flame, smoke, embers and ash.</p></section>
+    <section><h2>Water</h2><video controls preload="metadata" playsinline aria-label="Water GPU capture" src="water-canvas.webm"></video><p>Two separate surface impacts, pointer drag and a button impact: ripples, refraction, drops and wetness.</p></section>
+    <section><h2>Light</h2><video controls preload="metadata" playsinline aria-label="Light GPU capture" src="light-canvas.webm"></video><p>Source moved between independent receiving surfaces, then onto the native button.</p></section>
+  </main>
+</body>
+</html>

@@ -1,57 +1,40 @@
 import { Component, OnDestroy, computed, signal } from '@angular/core';
-import {
-  EmButtonDirective,
-  EmDotsComponent,
-  EmProgressComponent,
-  EmSceneComponent,
-  EmSpinnerComponent,
-  EmSurfaceComponent,
-  EmThemeDirective,
-  type ElementalElement,
-} from '@hugomenz/elemental-motion';
+import { EmVfxAnchorDirective, EmVfxStageComponent, type ElementalElement, type VfxPreset } from '@hugomenz/elemental-motion';
+import { CODE_TABS, usageCode, type CodeTab } from './usage-snippets';
 
-const ELEMENTS: ReadonlyArray<{ id: ElementalElement; name: string; motion: string; color: string }> = [
-  { id: 'light', name: 'Light', motion: 'Radiance', color: '#efd087' },
-  { id: 'fire', name: 'Fire', motion: 'Combustion', color: '#f67a55' },
-  { id: 'water', name: 'Water', motion: 'Current', color: '#62b8e3' },
-  { id: 'ice', name: 'Ice', motion: 'Crystallization', color: '#b5e3ee' },
-  { id: 'electric', name: 'Electric', motion: 'Discharge', color: '#ad9ff5' },
-  { id: 'nature', name: 'Nature', motion: 'Growth', color: '#9acb85' },
-  { id: 'metal', name: 'Metal', motion: 'Reflection', color: '#b8c2c7' },
+const ELEMENTS: ReadonlyArray<{ id: ElementalElement; name: string; ready: boolean }> = [
+  { id: 'fire', name: 'Fire', ready: true },
+  { id: 'water', name: 'Water', ready: true },
+  { id: 'light', name: 'Light', ready: true },
+  { id: 'ice', name: 'Ice', ready: false },
+  { id: 'electric', name: 'Electric', ready: false },
+  { id: 'nature', name: 'Nature', ready: false },
+  { id: 'metal', name: 'Metal', ready: false },
 ];
 
-type Layer = 'edge' | 'shadow' | 'motion';
-type RunState = 'ready' | 'loading' | 'complete' | 'error';
-
-@Component({
-  selector: 'app-root',
-  imports: [EmButtonDirective, EmDotsComponent, EmProgressComponent, EmSceneComponent, EmSpinnerComponent, EmSurfaceComponent, EmThemeDirective],
-  templateUrl: './app.html',
-})
+@Component({ selector: 'app-root', imports: [EmVfxAnchorDirective, EmVfxStageComponent], templateUrl: './app.html' })
 export class App implements OnDestroy {
   readonly elements = ELEMENTS;
-  readonly element = signal<ElementalElement>('light');
-  readonly edge = signal(true);
-  readonly shadow = signal(true);
+  readonly codeTabs = CODE_TABS;
+  readonly element = signal<ElementalElement>('fire');
+  readonly codeTab = signal<CodeTab>('ts');
+  readonly copyStatus = signal('');
   readonly motion = signal(true);
-  readonly state = signal<RunState>('ready');
-  readonly copyMessage = signal('');
-  readonly selected = computed(() => ELEMENTS.find((item) => item.id === this.element())!);
-  readonly stateText = computed(() => ({
-    ready: '',
-    loading: 'Running a local preview…',
-    complete: 'Preview complete',
-    error: 'Preview failed. Run it again.',
-  })[this.state()]);
-  readonly snippet = computed(() => `<section emTheme="${this.element()}" [emEdge]="${this.edge()}" [emShadow]="${this.shadow()}" [emMotion]="${this.motion()}">
-  <em-surface><em-scene element="${this.element()}" />...</em-surface>
-  <button emButton type="button">Run sample</button>
-  <em-spinner label="Loading" />
-  <em-dots label="Loading" />
-  <em-progress label="Loading" />
-</section>`);
-
-  private timer?: ReturnType<typeof setTimeout>;
+  readonly intensity = signal(0.8);
+  readonly forceWebGL = signal(false);
+  readonly debug = signal(false);
+  readonly activations = signal(0);
+  readonly enabled = signal(false);
+  readonly selection = signal<'a' | 'b'>('a');
+  readonly message = signal('');
+  readonly recording = signal(false);
+  readonly recordingUrl = signal<string | null>(null);
+  readonly recordingName = signal('');
+  readonly preset = computed<VfxPreset | null>(() => {
+    const element = this.element();
+    return element === 'fire' || element === 'water' || element === 'light' ? element : null;
+  });
+  readonly code = computed(() => usageCode(this.codeTab(), this.preset() ?? 'fire'));
   private readonly onHistoryChange = () => this.readUrl();
 
   constructor() {
@@ -60,63 +43,127 @@ export class App implements OnDestroy {
   }
 
   ngOnDestroy(): void {
-    clearTimeout(this.timer);
     window.removeEventListener('popstate', this.onHistoryChange);
+    if (this.recordingUrl()) URL.revokeObjectURL(this.recordingUrl()!);
   }
 
   select(id: ElementalElement): void {
+    if (this.element() === id) return;
     this.element.set(id);
-    this.state.set('ready');
-    clearTimeout(this.timer);
+    this.message.set('');
     this.writeUrl();
   }
 
-  setLayer(layer: Layer, event: Event): void {
-    const enabled = (event.target as HTMLInputElement).checked;
-    if (layer === 'edge') this.edge.set(enabled);
-    if (layer === 'shadow') this.shadow.set(enabled);
-    if (layer === 'motion') this.motion.set(enabled);
+  setMotion(event: Event): void {
+    this.motion.set((event.target as HTMLInputElement).checked);
+    this.writeUrl(true);
+  }
+
+  setIntensity(event: Event): void {
+    this.intensity.set(Number((event.target as HTMLInputElement).value));
+    this.writeUrl(true);
+  }
+
+  setBackend(event: Event): void {
+    this.forceWebGL.set((event.target as HTMLSelectElement).value === 'webgl2');
+    this.writeUrl(true);
+    window.location.reload();
+  }
+
+  activate(): void {
+    this.activations.update((value) => value + 1);
+    this.message.set(`Button activated ${this.activations()} ${this.activations() === 1 ? 'time' : 'times'}.`);
+  }
+
+  setEnabled(event: Event): void {
+    this.enabled.set((event.target as HTMLInputElement).checked);
+    this.message.set(this.enabled() ? 'Checkbox checked.' : 'Checkbox unchecked.');
+  }
+
+  setSelection(value: 'a' | 'b'): void {
+    this.selection.set(value);
+    this.message.set(`Radio option ${value.toUpperCase()} selected.`);
+  }
+
+  selectCodeTab(tab: CodeTab): void {
+    if (this.codeTab() === tab) return;
+    this.codeTab.set(tab);
+    this.copyStatus.set('');
     this.writeUrl();
   }
 
-  run(): void {
-    clearTimeout(this.timer);
-    this.state.set('loading');
-    this.timer = setTimeout(() => this.state.set('complete'), 1300);
+  onCodeTabKeydown(event: KeyboardEvent, tab: CodeTab): void {
+    const current = CODE_TABS.findIndex((item) => item.id === tab);
+    let next = current;
+    if (event.key === 'ArrowRight') next = (current + 1) % CODE_TABS.length;
+    else if (event.key === 'ArrowLeft') next = (current - 1 + CODE_TABS.length) % CODE_TABS.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = CODE_TABS.length - 1;
+    else return;
+    event.preventDefault();
+    this.selectCodeTab(CODE_TABS[next].id);
+    (event.currentTarget as HTMLElement).parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
   }
 
-  fail(): void {
-    clearTimeout(this.timer);
-    this.state.set('error');
-  }
-
-  async copy(): Promise<void> {
+  async copyCode(): Promise<void> {
     try {
-      await navigator.clipboard.writeText(this.snippet());
-      this.copyMessage.set('Copied');
+      await navigator.clipboard.writeText(this.code());
+      this.copyStatus.set(`Copied ${this.codeTab().toUpperCase()}.`);
     } catch {
-      this.copyMessage.set('Copy unavailable. Select the code above.');
+      this.copyStatus.set('Copy unavailable. Select the code to copy it.');
     }
+  }
+
+  record(stage: EmVfxStageComponent): void {
+    if (this.recording() || stage.backend() === 'static' || stage.backend() === 'initializing') return;
+    if (this.recordingUrl()) URL.revokeObjectURL(this.recordingUrl()!);
+    this.recordingUrl.set(null);
+    const recordedElement = this.element();
+    const stream = stage.canvas.nativeElement.captureStream(30);
+    const type = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+    const recorder = new MediaRecorder(stream, { mimeType: type });
+    const chunks: BlobPart[] = [];
+    recorder.addEventListener('dataavailable', (event) => { if (event.data.size) chunks.push(event.data); });
+    recorder.addEventListener('stop', () => {
+      stream.getTracks().forEach((track) => track.stop());
+      const url = URL.createObjectURL(new Blob(chunks, { type }));
+      this.recordingName.set(`elemental-${recordedElement}-canvas.webm`);
+      this.recordingUrl.set(url);
+      this.recording.set(false);
+    });
+    this.recording.set(true);
+    recorder.start();
+    window.setTimeout(() => { if (recorder.state === 'recording') recorder.stop(); }, 12_000);
+  }
+
+  capture(stage: EmVfxStageComponent): void {
+    const link = document.createElement('a');
+    link.href = stage.canvas.nativeElement.toDataURL('image/png');
+    link.download = `elemental-${this.element()}-canvas.png`;
+    link.click();
   }
 
   private readUrl(): void {
     const params = new URLSearchParams(location.search);
-    const requested = params.get('element');
-    const match = ELEMENTS.find((item) => item.id === requested);
-    this.element.set(match?.id ?? 'light');
-    this.edge.set(params.get('edge') !== 'off');
-    this.shadow.set(params.get('shadow') !== 'off');
+    this.element.set(ELEMENTS.find((item) => item.id === params.get('element'))?.id ?? 'fire');
+    this.codeTab.set(CODE_TABS.find((item) => item.id === params.get('code'))?.id ?? 'ts');
     this.motion.set(params.get('motion') !== 'off');
-    this.state.set('ready');
-    clearTimeout(this.timer);
+    const intensity = Number(params.get('intensity'));
+    this.intensity.set(params.has('intensity') && Number.isFinite(intensity) ? Math.min(1, Math.max(0, intensity)) : 0.8);
+    this.forceWebGL.set(params.get('backend') === 'webgl2');
+    this.debug.set(params.get('debug') === '1');
+    this.message.set('');
+    this.copyStatus.set('');
   }
 
-  private writeUrl(): void {
+  private writeUrl(replace = false): void {
     const params = new URLSearchParams();
     params.set('element', this.element());
-    if (!this.edge()) params.set('edge', 'off');
-    if (!this.shadow()) params.set('shadow', 'off');
+    if (this.codeTab() !== 'ts') params.set('code', this.codeTab());
     if (!this.motion()) params.set('motion', 'off');
-    history.pushState(null, '', `${location.pathname}?${params}`);
+    if (this.intensity() !== 0.8) params.set('intensity', String(this.intensity()));
+    if (this.forceWebGL()) params.set('backend', 'webgl2');
+    if (this.debug()) params.set('debug', '1');
+    history[replace ? 'replaceState' : 'pushState'](null, '', `${location.pathname}?${params}`);
   }
 }
