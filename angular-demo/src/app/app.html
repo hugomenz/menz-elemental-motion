@@ -1,0 +1,76 @@
+<header class="topbar">
+  <a class="wordmark" href="./">Elemental Motion</a>
+  <div class="topbar-meta">
+    <span>Angular POC</span>
+    <a href="https://github.com/hugomenz/menz-elemental-motion">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<main class="shell">
+  <h1 class="visually-hidden">Elemental Motion component preview</h1>
+
+  <nav class="element-grid" aria-label="Elements">
+    @for (item of elements; track item.id) {
+      <button type="button" class="element-choice"
+        [class.is-active]="element() === item.id"
+        [attr.aria-pressed]="element() === item.id"
+        [style.--choice-color]="item.color"
+        (click)="select(item.id)">
+        {{ item.name }}
+      </button>
+    }
+  </nav>
+
+  <section class="preview" aria-label="Angular component preview"
+    [emTheme]="element()" [emEdge]="edge()" [emShadow]="shadow()" [emMotion]="motion()">
+    <em-surface>
+      <div class="preview-head">
+        <span>{{ selected().motion }}</span>
+      </div>
+      <h2>{{ selected().name }}</h2>
+      <div class="components">
+        <div class="button-sample">
+          <span class="sample-label">Button</span>
+          <button emButton type="button" [disabled]="state() === 'loading'" (click)="run()">
+            {{ state() === 'loading' ? 'Running…' : 'Run sample' }}
+          </button>
+        </div>
+        <div class="loader-sample">
+          <span class="sample-label">Spinner</span>
+          <em-spinner label="Spinner preview" />
+        </div>
+        <div class="loader-sample">
+          <span class="sample-label">Dots</span>
+          <em-dots label="Dots preview" />
+        </div>
+        <div class="loader-sample bar-sample">
+          <span class="sample-label">Progress</span>
+          <em-progress label="Progress preview" />
+        </div>
+      </div>
+      <div class="status-row">
+        <span class="run-state" [attr.data-state]="state()" role="status" aria-live="polite">{{ stateText() }}</span>
+        <button type="button" class="error-button" (click)="fail()">Show error</button>
+      </div>
+    </em-surface>
+  </section>
+
+  <div class="below-preview">
+    <details class="disclosure">
+      <summary>Options</summary>
+      <div class="option-list">
+        <label><input type="checkbox" [checked]="edge()" (change)="setLayer('edge', $event)"> Edge</label>
+        <label><input type="checkbox" [checked]="shadow()" (change)="setLayer('shadow', $event)"> Shadow</label>
+        <label><input type="checkbox" [checked]="motion()" (change)="setLayer('motion', $event)"> Motion</label>
+      </div>
+    </details>
+    <details class="disclosure code-disclosure">
+      <summary>Use in Angular</summary>
+      <pre><code>{{ snippet() }}</code></pre>
+      <button type="button" class="copy-button" (click)="copy()">Copy code</button>
+      <span class="copy-message" role="status" aria-live="polite">{{ copyMessage() }}</span>
+    </details>
+  </div>
+</main>
+
+<footer class="footer"><span>Built and testable POC</span><span>Local preview actions only</span></footer>

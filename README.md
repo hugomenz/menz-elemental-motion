@@ -1,62 +1,59 @@
-# Menz Material Effects
+# Elemental Motion
 
-**Status: Built and testable proof of concept.** Seven visual presets for animated borders, loaders, hover and click feedback. The reusable part is one CSS file; the demo uses a little JavaScript to switch presets and simulate an action. This repository is separate from `menz-design-system` so the interaction can be reviewed before choosing a framework wrapper or a larger component API.
+**Built and testable proof of concept.** Seven motion styles for small Angular interfaces: Light (sweep), Fire (flicker), Water (flow), Ice (facet), Electric (arc), Nature (growth), and Metal (glint). Each changes the surface edge, button feedback, and three loader forms. The library uses standalone Angular components and directives.
 
-Run the demo locally:
+[Interactive demo](https://hugomenz.github.io/menz-elemental-motion/) · [Source](https://github.com/hugomenz/menz-elemental-motion)
+
+## Run locally
+
+Requires Node.js 22.12 or newer.
 
 ```sh
+npm ci --prefix angular-demo --legacy-peer-deps
+npm run build:lib
 npm run dev
 ```
 
-Open `http://127.0.0.1:4312/demo/`. No installation or external service is needed. The demo has no real network action; its loading, completion and failure states are simulated.
+Open `http://127.0.0.1:4313/`. The demo's run, complete and error states are simulated locally. It makes no service request.
 
-## The seven materials
+## Angular API
 
-| Value | Visual direction |
-|---|---|
-| `light` | Warm white and gold halo |
-| `fire` | Amber and ember edge with a restrained flicker |
-| `water` | Blue and cyan flowing edge |
-| `ice` | Pale blue faceted edge |
-| `electric` | Violet and blue pulse |
-| `nature` | Green and lime breathing edge |
-| `metal` | Silver glint with a slower rotation |
+The standalone library lives in `angular-demo/projects/elemental-motion`. It exports a theme directive, a projected surface component, a button directive, and three loader components. Import `@hugomenz/elemental-motion/styles.css` once as a global stylesheet. A local package tarball can be built with `npm pack ./angular-demo/dist/elemental-motion` after `npm run build:lib`. The package has not been published to npm.
 
-## Use the CSS
+```ts
+import {
+  EmButtonDirective, EmDotsComponent, EmProgressComponent,
+  EmSpinnerComponent, EmSurfaceComponent, EmThemeDirective,
+} from '@hugomenz/elemental-motion';
 
-Copy [`src/effects.css`](src/effects.css) into a project, or install a tarball from `npm pack`. There is no npm release. The package exports `@hugomenz/material-effects/effects.css` for a local tarball consumer.
-
-```html
-<link rel="stylesheet" href="./effects.css">
-
-<div class="matter" data-material="water" data-edge="on" data-shadow="on" data-motion="on">
-  <button class="matter-surface matter-button" type="button">
-    <span>Continue</span>
-  </button>
-  <span class="matter-loader matter-loader--ring" aria-hidden="true"></span>
-  <span class="sr-only" role="status">Loading</span>
-</div>
+@Component({
+  imports: [
+    EmButtonDirective, EmDotsComponent, EmProgressComponent,
+    EmSpinnerComponent, EmSurfaceComponent, EmThemeDirective,
+  ],
+  template: `
+    <section emTheme="water" [emEdge]="true" [emShadow]="true" [emMotion]="true">
+      <em-surface>
+        <button emButton type="button">Run sample</button>
+        <em-spinner label="Loading" />
+        <em-dots label="Loading" />
+        <em-progress label="Loading" />
+      </em-surface>
+    </section>
+  `,
+})
+export class Example {}
 ```
 
-Change `data-material` to any of the seven values. Use `data-edge="off"`, `data-shadow="off"`, or `data-motion="off"` to suppress individual effects. The loader styles are `ring`, `dots`, and `bar`; change the suffix on `matter-loader--…`. Keep a text status alongside decorative loaders so assistive technology receives meaningful feedback. A `.matter-surface` needs an inner element, such as the `<span>` above, to sit above its animated edge.
-
-The host can set `--matter-radius` on the `.matter` container to match its component shape (default `6px`).
-
-The effect CSS contains no component state machine, network requests, images, fonts or runtime dependency. Host applications control loading, success and error states. The demo's click sequence exists only to inspect the visuals. Motion stops under `prefers-reduced-motion: reduce` even when `data-motion="on"`.
+`emTheme` accepts `light`, `fire`, `water`, `ice`, `electric`, `nature`, or `metal`. `emEdge`, `emShadow`, and `emMotion` are optional booleans. The host app owns button actions, loading state and error handling. Each loader accepts a text `label` for assistive technology. Animations stop under `prefers-reduced-motion: reduce` and when `emMotion` is false.
 
 ## Verify
 
 ```sh
-npm test
-npm pack --dry-run
+npm ci --prefix angular-demo --legacy-peer-deps
+npm run check
 ```
 
-`npm test` checks JavaScript syntax and the local static server's direct routes. Browser review should also cover the seven materials, three loaders, keyboard focus, motion preference and narrow layouts. This is a POC, not a published npm package or a production compatibility claim.
+`check` builds the Angular library and demo, then inspects the package contents. This POC does not promise compatibility beyond the declared Angular 21 peer dependency, a production workflow, or an npm release.
 
-## Review questions
-
-1. Are these seven materials distinct and useful, or should any be replaced?
-2. Is an importable CSS layer enough, or should the next slice wrap it in Angular components?
-3. Which effect deserves deeper work first: borders, loaders, hover, or click feedback?
-
-MIT licensed. Original synthetic visuals; no customer or production integration is implied.
+MIT licensed. The visuals and demo data are synthetic.
