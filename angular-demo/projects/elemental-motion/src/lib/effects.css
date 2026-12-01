@@ -21,7 +21,7 @@
 .em-theme[data-element="water"] {
   --em-accent: #69c4ed;
   --em-glow: rgb(105 196 237 / 22%);
-  --em-border: repeating-radial-gradient(ellipse at 30% 120%, #376c95 0 15px, #a9effb 18px 22px, #376c95 25px 42px);
+  --em-border: linear-gradient(110deg, #28536c, #66c6e1, #b0edf0, #28536c);
   --em-edge-motion: em-water-edge 4.1s ease-in-out infinite;
   --em-loader-motion: em-water-motion 2.2s ease-in-out infinite;
   --em-progress-motion: em-progress-flow 2.9s ease-in-out infinite;
@@ -30,7 +30,7 @@
 .em-theme[data-element="ice"] {
   --em-accent: #c1e9f1;
   --em-glow: rgb(193 233 241 / 19%);
-  --em-border: repeating-linear-gradient(45deg, #4b7f91 0 13px, #e1fbff 14px 18px, #6da5b3 19px 35px);
+  --em-border: linear-gradient(120deg, #4b7f91, #d9faff 35%, #72a8b7 58%, #e1fbff 76%, #4b7f91);
   --em-edge-motion: em-ice-edge 6s steps(4, end) infinite;
   --em-loader-motion: em-ice-motion 2.4s steps(4, end) infinite;
   --em-progress-motion: em-progress-facet 3s steps(4, end) infinite;
@@ -234,4 +234,146 @@ em-progress.em-progress {
   .em-theme em-dots > span,
   .em-theme .em-progress__fill { animation: none !important; transition: none !important; }
   .em-theme .em-progress__fill { transform: scaleX(.72); }
+}
+
+/* Element studies are optional. Each uses its own shapes and motion, not a palette swap. */
+em-scene.em-scene {
+  display: block;
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.em-scene svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.em-scene svg * { vector-effect: non-scaling-stroke; }
+
+/* Light: a source, radiating beams, and visible spill on the surrounding surface. */
+.em-theme[data-element="light"] em-surface.em-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse 42% 60% at 75% 30%, rgb(255 235 167 / 18%), transparent 75%);
+  pointer-events: none;
+  animation: em-illumination 3.6s ease-in-out infinite;
+}
+.light-halo { fill: #ffdc80; opacity: .14; filter: blur(35px); animation: em-illumination 3.6s ease-in-out infinite; }
+.light-corona { fill: #ffe5a0; opacity: .24; filter: blur(15px); animation: em-light-corona 3.6s ease-in-out infinite; }
+.light-rays { stroke: #ffe6a2; stroke-width: 2; stroke-linecap: round; opacity: .7; transform-origin: 315px 125px; animation: em-light-rays 8s linear infinite; }
+.light-rays path + path { stroke-width: 1; opacity: .55; }
+.light-wave { fill: none; stroke: #fff0bc; stroke-width: 1.5; opacity: .25; transform-origin: 315px 125px; animation: em-light-wave 4s ease-out infinite; }
+.light-wave-two { animation-delay: -2s; }
+.light-core { fill: #ffe9ab; filter: drop-shadow(0 0 15px #fff3cc) drop-shadow(0 0 40px #f4ba4e); animation: em-light-core 3.6s ease-in-out infinite; }
+.light-center { fill: #fffdf2; }
+@keyframes em-illumination { 0%, 100% { opacity: .58; } 50% { opacity: 1; } }
+@keyframes em-light-corona { 0%, 100% { opacity: .18; } 50% { opacity: .4; } }
+@keyframes em-light-rays { to { transform: rotate(12deg); } }
+@keyframes em-light-wave { 0% { opacity: .42; transform: scale(.72); } 100% { opacity: 0; transform: scale(1.48); } }
+@keyframes em-light-core { 0%, 100% { opacity: .78; } 50% { opacity: 1; } }
+
+/* Fire: flame tongues move from a common bed; smoke, embers, and ash rise separately. */
+.em-theme[data-element="fire"] em-scene.em-scene { background: radial-gradient(ellipse 49% 35% at 50% 88%, rgb(211 67 22 / 24%), transparent 85%); }
+.fire-bed { fill: #723319; filter: drop-shadow(0 0 18px #ee5b20); }
+.fire-flame { fill: #e95325; transform-box: fill-box; transform-origin: center bottom; animation: em-flame 1.4s ease-in-out infinite alternate; filter: drop-shadow(0 0 12px #f36a24); }
+.flame-left { fill: #b94122; animation-duration: 1.15s; animation-delay: -.3s; }
+.flame-right { fill: #d34b22; animation-duration: 1.65s; animation-delay: -.7s; }
+.flame-main { fill: #f47e2e; animation-duration: 1.32s; }
+.fire-inner { fill: #ffd178; transform-box: fill-box; transform-origin: center bottom; animation: em-flame 1.1s ease-in-out infinite alternate-reverse; }
+.fire-smoke { fill: none; stroke: #b6a9a0; stroke-width: 12; stroke-linecap: round; opacity: .55; filter: blur(4px); animation: em-smoke 4.2s ease-out infinite; }
+.fire-embers { fill: #ffd075; filter: drop-shadow(0 0 5px #ff8c35); animation: em-embers 2.8s ease-out infinite; }
+.fire-ash { fill: #d3b9a2; opacity: .8; animation: em-ash 4.7s ease-out infinite; }
+@keyframes em-flame { 0% { transform: scaleX(.88) scaleY(.88) skewX(-5deg); opacity: .8; } 100% { transform: scaleX(1.08) scaleY(1.07) skewX(5deg); opacity: 1; } }
+@keyframes em-smoke { 0% { transform: translateY(20px) translateX(-8px); opacity: .16; } 25% { opacity: .6; } 100% { transform: translateY(-45px) translateX(24px); opacity: .12; } }
+@keyframes em-embers { 0% { transform: translateY(30px) translateX(-8px); opacity: 0; } 24% { opacity: 1; } 100% { transform: translateY(-54px) translateX(17px); opacity: 0; } }
+@keyframes em-ash { 0% { transform: translateY(20px) translateX(10px); opacity: 0; } 30% { opacity: .65; } 100% { transform: translateY(-42px) translateX(-14px); opacity: 0; } }
+
+/* Water: layered liquid surfaces pass each other while drops meet ripples. */
+.water-back { fill: #225e80; opacity: .6; animation: em-water-drift 4.8s ease-in-out infinite alternate; }
+.water-mid { fill: #288cb2; opacity: .72; animation: em-water-drift 3.7s ease-in-out infinite alternate-reverse; }
+.water-front { fill: #56b8d5; opacity: .84; animation: em-water-drift 3.2s ease-in-out infinite alternate; }
+.water-line { fill: none; stroke: #b2ecf4; stroke-width: 2; opacity: .85; animation: em-water-drift 3.2s ease-in-out infinite alternate; }
+.water-drops { fill: #a4e7f2; filter: drop-shadow(0 0 6px #55bddb); }
+.water-drops path { animation: em-water-drop 2.5s cubic-bezier(.45,.02,.7,1) infinite; }
+.water-drops path:nth-child(1) { animation-delay: -.6s; }
+.water-drops path:nth-child(2) { animation-delay: -1.5s; }
+.water-drops path:nth-child(3) { animation-delay: -2.2s; }
+.water-ripples { fill: none; stroke: #b2eff6; stroke-width: 2; opacity: .6; transform-box: fill-box; transform-origin: center; animation: em-water-ripple 2.5s ease-out infinite; }
+.water-splash { fill: none; stroke: #a8e8f4; stroke-width: 2; stroke-linecap: round; animation: em-water-splash 2.5s ease-out infinite; }
+@keyframes em-water-drift { to { transform: translateX(34px) translateY(-6px); } }
+@keyframes em-water-drop { 0% { transform: translateY(-55px); opacity: 0; } 25% { opacity: 1; } 74% { transform: translateY(49px); opacity: 1; } 86%, 100% { transform: translateY(55px); opacity: 0; } }
+@keyframes em-water-ripple { 0%, 73% { transform: scale(.35); opacity: 0; } 83% { opacity: .8; } 100% { transform: scale(1.3); opacity: 0; } }
+@keyframes em-water-splash { 0%, 72% { transform: translateY(7px); opacity: 0; } 80% { opacity: 1; } 100% { transform: translateY(-12px); opacity: 0; } }
+
+/* Ice: faceted crystal and frost branches reveal themselves from the centre. */
+.ice-facets path:first-child { fill: #5da8be; opacity: .44; stroke: #c8f5fa; stroke-width: 2; }
+.ice-facets path:nth-child(2) { fill: #c9f3f5; opacity: .3; }
+.ice-facets path:nth-child(3) { fill: #81c9d8; opacity: .42; }
+.ice-facets { filter: drop-shadow(0 0 16px #89d3e2); animation: em-ice-facet 6s ease-in-out infinite; }
+.ice-frost { fill: none; stroke: #d3f8fa; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 550; animation: em-ice-grow 5.2s ease-in-out infinite; filter: drop-shadow(0 0 6px #8bd1e0); }
+.ice-frost path + path { stroke-width: 1.5; }
+.ice-snow { fill: #e8ffff; opacity: .7; }
+@keyframes em-ice-grow { 0% { stroke-dashoffset: 160; opacity: .65; } 62%, 85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 160; opacity: .65; } }
+@keyframes em-ice-facet { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+
+/* Electric: forked paths flash at different times, with brief contact sparks. */
+.electric-bolts { fill: none; stroke-linecap: round; stroke-linejoin: bevel; filter: drop-shadow(0 0 5px #c5bbff) drop-shadow(0 0 17px #8272f2); }
+.electric-main { stroke: #eeebff; stroke-width: 4; animation: em-electric-flash 1.7s steps(1, end) infinite; }
+.electric-branch { stroke: #a89afc; stroke-width: 2; animation: em-electric-flash 1.7s steps(1, end) infinite reverse; }
+.electric-secondary { stroke: #b6a7ff; stroke-width: 2; opacity: .65; animation: em-electric-secondary 2.2s steps(1, end) infinite; }
+.electric-sparks { fill: #e9e5ff; stroke: #c7bfff; stroke-width: 2; filter: drop-shadow(0 0 9px #ad9ff5); animation: em-electric-flash 1.7s steps(1, end) infinite; }
+@keyframes em-electric-flash { 0%, 15%, 31%, 100% { opacity: .4; } 16%, 29%, 32%, 68% { opacity: 1; } 69%, 72% { opacity: .15; } 73% { opacity: .9; } }
+@keyframes em-electric-secondary { 0%, 54%, 72%, 100% { opacity: .1; } 55%, 71% { opacity: .9; } 73%, 75% { opacity: .55; } }
+
+/* Nature: branches draw outward and leaves unfold from them. */
+.nature-ground { fill: none; stroke: #517956; stroke-width: 3; }
+.nature-stems { fill: none; stroke: #96ce85; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 440; animation: em-nature-grow 5.8s ease-in-out infinite; }
+.nature-stems path + path { stroke-width: 2; }
+.nature-leaves { fill: #78ba73; stroke: #b9e3a1; stroke-width: 1; transform-box: fill-box; transform-origin: center bottom; animation: em-nature-leaves 5.8s ease-in-out infinite; }
+.nature-leaves path:nth-child(even) { fill: #aad482; }
+.nature-veins { fill: none; stroke: #d5efb1; stroke-width: 1; opacity: .65; }
+@keyframes em-nature-grow { 0% { stroke-dashoffset: 85; } 65%, 100% { stroke-dashoffset: 0; } }
+@keyframes em-nature-leaves { 0%, 25% { transform: scale(.88); opacity: .7; } 70%, 90% { transform: scale(1); opacity: 1; } 100% { transform: scale(.92); opacity: .8; } }
+
+/* Metal: a rigid brushed plate catches a moving reflection. */
+.metal-shadow { fill: #080e12; opacity: .8; }
+.metal-plate { fill: #52616a; stroke: #bac8cb; stroke-width: 3; }
+.metal-bevel { fill: #2b3c44; stroke: #d3e0de; stroke-width: 1.5; }
+.metal-face { fill: #71818a; stroke: #aebfc2; stroke-width: 1.5; }
+.metal-brush { fill: none; stroke: #e3ebe9; stroke-width: 1; opacity: .24; }
+.metal-glint { fill: #f8fffd; opacity: .56; filter: blur(4px); animation: em-metal-reflect 5s ease-in-out infinite; }
+.metal-rivets { fill: #b6c8c9; stroke: #34444c; stroke-width: 2; }
+@keyframes em-metal-reflect { 0%, 8% { transform: translateX(-110px); opacity: 0; } 20% { opacity: .75; } 52% { transform: translateX(230px); opacity: .35; } 60%, 100% { transform: translateX(230px); opacity: 0; } }
+
+/* The small component samples echo the same material vocabulary. */
+.em-theme[data-element="light"] .em-spinner__ring { border-color: #9c7d43; background: #fff4bd; box-shadow: 0 0 12px 4px #ffe4a0, 0 0 28px 9px rgb(252 212 105 / 35%); animation: em-light-core 3.6s ease-in-out infinite; }
+.em-theme[data-element="fire"] .em-spinner__ring { width: 25px; height: 31px; border: 0; border-radius: 65% 35% 60% 40%; background: linear-gradient(25deg, #e34b20 25%, #f9ad46 70%, #ffe0a2); transform: rotate(-35deg); animation: em-flame-small 1.1s ease-in-out infinite alternate; }
+.em-theme[data-element="fire"] em-dots > span:not(.em-visually-hidden) { border-radius: 65% 35% 60% 40%; transform: rotate(-35deg); }
+.em-theme[data-element="water"] .em-spinner__ring { width: 25px; height: 25px; border: 0; border-radius: 0 70% 70% 70%; background: linear-gradient(135deg, #bbf2f5, #358bb7); transform: rotate(45deg); animation: em-water-small 2.2s ease-in-out infinite; }
+.em-theme[data-element="water"] em-dots > span:not(.em-visually-hidden) { border-radius: 0 70% 70% 70%; transform: rotate(45deg); }
+.em-theme[data-element="ice"] .em-spinner__ring { width: 30px; height: 30px; border: 0; border-radius: 0; clip-path: polygon(50% 0, 85% 20%, 100% 50%, 85% 80%, 50% 100%, 15% 80%, 0 50%, 15% 20%); background: linear-gradient(35deg, #7db8c8, #e4ffff); animation: em-ice-facet 2.4s steps(4, end) infinite; }
+.em-theme[data-element="ice"] em-dots > span:not(.em-visually-hidden) { border-radius: 1px; transform: rotate(45deg); }
+.em-theme[data-element="electric"] .em-spinner__ring { width: 26px; height: 32px; border: 0; border-radius: 0; clip-path: polygon(58% 0, 12% 54%, 46% 52%, 28% 100%, 92% 39%, 56% 43%); background: #d9d3ff; animation: em-electric-flash 1.7s steps(1, end) infinite; }
+.em-theme[data-element="electric"] em-dots > span:not(.em-visually-hidden) { border-radius: 1px; transform: skewX(-23deg); }
+.em-theme[data-element="nature"] .em-spinner__ring { width: 29px; height: 29px; border: 0; border-radius: 0 80% 0 80%; background: linear-gradient(135deg, #c8eaa6, #538e61); transform: rotate(45deg); animation: em-nature-small 3.2s ease-in-out infinite; }
+.em-theme[data-element="nature"] em-dots > span:not(.em-visually-hidden) { border-radius: 0 80% 0 80%; transform: rotate(45deg); }
+.em-theme[data-element="metal"] .em-spinner__ring { width: 29px; height: 29px; border: 3px solid #d3dedf; border-left-color: #485960; border-radius: 3px; background: linear-gradient(110deg, #4a5b63, #ced9d7 45%, #647780); animation: em-metal-small 3.5s ease-in-out infinite; }
+.em-theme[data-element="metal"] em-dots > span:not(.em-visually-hidden) { border-radius: 1px; background: linear-gradient(110deg, #6e7c84, #dce5e4); }
+.em-theme[data-element="light"] button.em-button:active:not(:disabled) { transform: scale(1.03); filter: brightness(1.4); }
+.em-theme[data-element="fire"] button.em-button:active:not(:disabled) { transform: translateY(3px) scale(.94) rotate(-1deg); filter: brightness(1.18); }
+.em-theme[data-element="water"] button.em-button:active:not(:disabled) { transform: translateY(2px) scaleX(1.04) scaleY(.93); }
+.em-theme[data-element="ice"] button.em-button:active:not(:disabled) { transform: translateY(2px) scale(.96); filter: saturate(.4) brightness(1.24); }
+.em-theme[data-element="electric"] button.em-button:active:not(:disabled) { transform: translateX(2px) skewX(-3deg); filter: brightness(1.45); }
+.em-theme[data-element="nature"] button.em-button:active:not(:disabled) { transform: scale(1.04); filter: saturate(1.3); }
+.em-theme[data-element="metal"] button.em-button:active:not(:disabled) { transform: translateY(3px); box-shadow: inset 0 3px 8px rgb(18 27 31 / 40%); }
+@keyframes em-flame-small { to { transform: rotate(-30deg) scaleX(.8) scaleY(1.15); filter: brightness(1.25); } }
+@keyframes em-water-small { 50% { transform: rotate(45deg) translateY(-5px); filter: brightness(1.25); } }
+@keyframes em-nature-small { 50% { transform: rotate(45deg) scale(1.16); } }
+@keyframes em-metal-small { 50% { filter: brightness(1.45); transform: rotate(90deg); } }
+
+.em-theme[data-motion="off"] em-scene.em-scene *,
+.em-theme[data-motion="off"] em-surface.em-surface::before { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .em-theme em-scene.em-scene *,
+  .em-theme em-surface.em-surface::before { animation: none !important; transition: none !important; }
 }

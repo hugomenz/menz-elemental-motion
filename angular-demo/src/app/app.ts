@@ -3,6 +3,7 @@ import {
   EmButtonDirective,
   EmDotsComponent,
   EmProgressComponent,
+  EmSceneComponent,
   EmSpinnerComponent,
   EmSurfaceComponent,
   EmThemeDirective,
@@ -10,13 +11,13 @@ import {
 } from '@hugomenz/elemental-motion';
 
 const ELEMENTS: ReadonlyArray<{ id: ElementalElement; name: string; motion: string; color: string }> = [
-  { id: 'light', name: 'Light', motion: 'Sweep', color: '#efd087' },
-  { id: 'fire', name: 'Fire', motion: 'Flicker', color: '#f67a55' },
-  { id: 'water', name: 'Water', motion: 'Flow', color: '#62b8e3' },
-  { id: 'ice', name: 'Ice', motion: 'Facet', color: '#b5e3ee' },
-  { id: 'electric', name: 'Electric', motion: 'Arc', color: '#ad9ff5' },
+  { id: 'light', name: 'Light', motion: 'Radiance', color: '#efd087' },
+  { id: 'fire', name: 'Fire', motion: 'Combustion', color: '#f67a55' },
+  { id: 'water', name: 'Water', motion: 'Current', color: '#62b8e3' },
+  { id: 'ice', name: 'Ice', motion: 'Crystallization', color: '#b5e3ee' },
+  { id: 'electric', name: 'Electric', motion: 'Discharge', color: '#ad9ff5' },
   { id: 'nature', name: 'Nature', motion: 'Growth', color: '#9acb85' },
-  { id: 'metal', name: 'Metal', motion: 'Glint', color: '#b8c2c7' },
+  { id: 'metal', name: 'Metal', motion: 'Reflection', color: '#b8c2c7' },
 ];
 
 type Layer = 'edge' | 'shadow' | 'motion';
@@ -24,7 +25,7 @@ type RunState = 'ready' | 'loading' | 'complete' | 'error';
 
 @Component({
   selector: 'app-root',
-  imports: [EmButtonDirective, EmDotsComponent, EmProgressComponent, EmSpinnerComponent, EmSurfaceComponent, EmThemeDirective],
+  imports: [EmButtonDirective, EmDotsComponent, EmProgressComponent, EmSceneComponent, EmSpinnerComponent, EmSurfaceComponent, EmThemeDirective],
   templateUrl: './app.html',
 })
 export class App implements OnDestroy {
@@ -43,7 +44,7 @@ export class App implements OnDestroy {
     error: 'Preview failed. Run it again.',
   })[this.state()]);
   readonly snippet = computed(() => `<section emTheme="${this.element()}" [emEdge]="${this.edge()}" [emShadow]="${this.shadow()}" [emMotion]="${this.motion()}">
-  <em-surface>...</em-surface>
+  <em-surface><em-scene element="${this.element()}" />...</em-surface>
   <button emButton type="button">Run sample</button>
   <em-spinner label="Loading" />
   <em-dots label="Loading" />

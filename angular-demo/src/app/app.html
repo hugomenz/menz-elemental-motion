@@ -24,10 +24,13 @@
   <section class="preview" aria-label="Angular component preview"
     [emTheme]="element()" [emEdge]="edge()" [emShadow]="shadow()" [emMotion]="motion()">
     <em-surface>
-      <div class="preview-head">
-        <span>{{ selected().motion }}</span>
+      <div class="preview-stage">
+        <div class="preview-title">
+          <div class="preview-head">{{ selected().motion }}</div>
+          <h2>{{ selected().name }}</h2>
+        </div>
+        <em-scene [element]="element()" />
       </div>
-      <h2>{{ selected().name }}</h2>
       <div class="components">
         <div class="button-sample">
           <span class="sample-label">Button</span>

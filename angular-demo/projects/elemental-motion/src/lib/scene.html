@@ -1,0 +1,100 @@
+@switch (element) {
+  @case ('light') {
+    <svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMid meet">
+      <circle class="light-halo" cx="315" cy="125" r="91" />
+      <circle class="light-corona" cx="315" cy="125" r="51" />
+      <g class="light-rays">
+        <path d="M315 7v45 M315 198v35 M197 125h45 M388 125h53 M232 42l34 34 M363 174l37 37 M399 42l-34 34 M264 174l-38 38" />
+        <path d="M263 13l17 42 M351 194l16 40 M182 72l44 19 M405 162l45 21 M365 13l-18 42 M280 194l-16 40 M450 72l-44 19 M226 162l-45 21" />
+      </g>
+      <circle class="light-wave light-wave-one" cx="315" cy="125" r="71" />
+      <circle class="light-wave light-wave-two" cx="315" cy="125" r="104" />
+      <circle class="light-core" cx="315" cy="125" r="24" />
+      <circle class="light-center" cx="315" cy="125" r="11" />
+    </svg>
+  }
+  @case ('fire') {
+    <svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMid meet">
+      <g class="fire-smoke">
+        <path d="M260 87 C232 61 282 44 257 18" />
+        <path d="M317 72 C348 47 290 37 323 5" />
+        <path d="M366 94 C398 64 345 44 376 16" />
+      </g>
+      <path class="fire-bed" d="M104 220 Q300 199 498 220Z" />
+      <path class="fire-flame flame-left" d="M167 219 C134 183 161 152 188 130 C178 166 221 160 204 108 C267 149 253 186 234 219Z" />
+      <path class="fire-flame flame-right" d="M352 219 C333 179 372 146 356 103 C414 137 402 160 424 129 C454 174 452 196 433 219Z" />
+      <path class="fire-flame flame-main" d="M231 220 C184 166 248 135 263 70 C274 110 297 106 304 37 C358 101 313 139 351 113 C391 176 360 202 343 220Z" />
+      <path class="fire-inner" d="M266 219 C240 188 278 166 288 130 C296 154 310 165 321 146 C346 180 322 203 315 219Z" />
+      <g class="fire-embers"><circle cx="186" cy="82" r="3"/><circle cx="228" cy="42" r="2"/><circle cx="398" cy="83" r="3"/><circle cx="437" cy="37" r="2"/><circle cx="335" cy="14" r="2"/></g>
+      <g class="fire-ash"><circle cx="126" cy="134" r="2"/><circle cx="449" cy="117" r="2"/><circle cx="401" cy="22" r="1.5"/></g>
+    </svg>
+  }
+  @case ('water') {
+    <svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMid slice">
+      <g class="water-drops">
+        <path d="M160 35 C160 45 150 56 150 65 A10 10 0 0 0 170 65 C170 56 160 45 160 35Z" />
+        <path d="M286 4 C286 14 276 25 276 34 A10 10 0 0 0 296 34 C296 25 286 14 286 4Z" />
+        <path d="M430 48 C430 59 419 70 419 80 A11 11 0 0 0 441 80 C441 70 430 59 430 48Z" />
+      </g>
+      <g class="water-ripples"><ellipse cx="160" cy="133" rx="33" ry="8"/><ellipse cx="430" cy="153" rx="45" ry="10"/></g>
+      <path class="water-back" d="M-70 118 Q-5 87 60 118 T190 118 T320 118 T450 118 T580 118 T710 118 V260 H-70Z" />
+      <path class="water-mid" d="M-70 150 Q-5 117 60 150 T190 150 T320 150 T450 150 T580 150 T710 150 V260 H-70Z" />
+      <path class="water-front" d="M-70 181 Q-5 148 60 181 T190 181 T320 181 T450 181 T580 181 T710 181 V260 H-70Z" />
+      <path class="water-line" d="M-70 181 Q-5 148 60 181 T190 181 T320 181 T450 181 T580 181 T710 181" />
+      <g class="water-splash"><path d="M143 110l-9-18 M160 107V84 M177 110l10-17 M418 131l-9-16 M430 128v-23 M443 131l9-16" /></g>
+    </svg>
+  }
+  @case ('ice') {
+    <svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMid meet">
+      <g class="ice-facets">
+        <path d="M301 15l75 105-75 105-75-105Z" />
+        <path d="M301 15l75 105h-75Z" />
+        <path d="M301 225l-75-105h75Z" />
+      </g>
+      <g class="ice-frost">
+        <path d="M301 119V8 M301 119l-88-72 M301 119l-118 8 M301 119l-87 78 M301 119v114 M301 119l88 78 M301 119l118 8 M301 119l88-72" />
+        <path d="M301 45l-17-19 M301 45l17-19 M245 72l-25-2 M245 72l-3-24 M216 125l-22-17 M216 125l-22 17 M243 171l-3 25 M243 171l-25 2 M301 197l-17 19 M301 197l17 19 M358 171l25 2 M358 171l3 25 M386 125l22-17 M386 125l22 17 M358 72l3-24 M358 72l25-2" />
+      </g>
+      <g class="ice-snow"><circle cx="151" cy="51" r="2"/><circle cx="452" cy="41" r="2"/><circle cx="166" cy="197" r="3"/><circle cx="457" cy="194" r="2"/></g>
+    </svg>
+  }
+  @case ('electric') {
+    <svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMid meet">
+      <g class="electric-bolts">
+        <path class="electric-main" d="M88 25 L179 81 L151 101 L268 120 L243 144 L368 156 L344 178 L511 219" />
+        <path class="electric-branch" d="M268 120 L286 58 L327 37 M368 156 L426 101 L451 82 M179 81 L193 33" />
+        <path class="electric-secondary" d="M498 22 L413 72 L436 92 L332 114 L360 135 L263 160 L288 179 L107 229" />
+      </g>
+      <g class="electric-sparks"><path d="M104 70l-12-9 M505 65l13-10 M231 201l-11 13 M402 205l9 15"/><circle cx="197" cy="33" r="4"/><circle cx="451" cy="82" r="4"/><circle cx="327" cy="37" r="3"/></g>
+    </svg>
+  }
+  @case ('nature') {
+    <svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMid meet">
+      <path class="nature-ground" d="M106 222 Q300 208 493 222" />
+      <g class="nature-stems">
+        <path d="M299 219 C297 151 292 103 306 28" />
+        <path d="M298 173 C253 155 226 119 207 78 M300 152 C338 135 360 104 388 57 M301 115 C270 101 253 81 245 57 M304 91 C330 81 342 60 352 39" />
+      </g>
+      <g class="nature-leaves">
+        <path d="M207 78 C158 78 146 47 148 25 C183 30 205 49 207 78Z" />
+        <path d="M245 57 C211 61 200 39 197 16 C226 20 244 34 245 57Z" />
+        <path d="M388 57 C432 54 447 26 447 12 C412 14 389 34 388 57Z" />
+        <path d="M352 39 C369 16 386 13 408 17 C396 41 378 50 352 39Z" />
+        <path d="M299 173 C260 181 246 208 246 227 C274 218 293 204 299 173Z" />
+        <path d="M300 152 C344 161 361 190 363 212 C329 204 310 184 300 152Z" />
+      </g>
+      <g class="nature-veins"><path d="M207 78l-44-44 M245 57l-36-30 M388 57l46-34 M352 39l43-16 M299 173l-43 45 M300 152l52 47" /></g>
+    </svg>
+  }
+  @case ('metal') {
+    <svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMid meet">
+      <path class="metal-shadow" d="M95 188l41-127 321-23 51 130-47 34-321 14Z" />
+      <path class="metal-plate" d="M102 178l39-122 316-23 44 125-45 34-316 18Z" />
+      <path class="metal-bevel" d="M141 56l316-23 44 125-45 34-316 18-38-32Z" />
+      <path class="metal-face" d="M156 68l290-20 35 105-33 25-296 16-29-24Z" />
+      <g class="metal-brush"><path d="M171 86l257-18 M161 105l277-19 M154 124l291-19 M148 143l302-20 M152 162l302-20 M183 177l249-18" /></g>
+      <path class="metal-glint" d="M244 62l35-3-42 130-36 2Z" />
+      <g class="metal-rivets"><circle cx="159" cy="75" r="5"/><circle cx="440" cy="55" r="5"/><circle cx="468" cy="155" r="5"/><circle cx="155" cy="180" r="5"/></g>
+    </svg>
+  }
+}
