@@ -2,6 +2,16 @@
 
 Status: working local prototype on a review branch. Visual direction and publication require Hugo's review.
 
+## Native control iteration, 2026-12-01
+
+Hugo asked for component-level reactions, more credible fire/water/light, and a quieter review page. The current demo projects a native button, checkbox and two radio options into the GPU stage. Activation on each target triggers the selected element: Fire releases an ember/ash burst into rising flame and smoke, Water emits an expanding wave and droplets, and Light flashes and changes local illumination. The shader layers no longer draw a rectangular fire edge. Recording and backend controls are available only with `?debug=1` for testing.
+
+The engine now preallocates four layers for the four demo controls. Fire and smoke are separate TSL meshes; water has an analytic moving surface, drips and splash mesh; light has per-target proxies, a movable source and flash mesh. Instanced textured quads draw particles on the GPU, while JavaScript updates their trajectories. This supersedes the earlier point-sprite and tile-substrate description below. The package still accepts a `surface` anchor, subject to the same four-layer limit.
+
+`npm run check` passed again after the control and anchor updates (library build, demo build and package dry run). The final build reported 144.91 kB raw initial and an 844.12 kB raw lazy GPU chunk; these are transfer/build statistics, not runtime performance. The local production preview on port 4314 showed Fire, Water and Light on button/checkbox/radio at 1280 CSS px, including button activation. Forced WebGL2 Fire rendered with no new console warning/error. Native keyboard and radio behavior were checked in an earlier pass; responsive widths 375/768/1280/1920 were checked before the final scrollbar polish. A fresh visible tab at 375 CSS px verified the final mobile layout, no document overflow, and checkbox activation after the polish. See [the current review evidence](../review-evidence/2026-12-01-native-controls-v2/REVIEW.md) for the actual Fire/Water/Light canvas captures and remaining limits.
+
+No merge or Pages deployment occurred. The current visual quality still needs Hugo's approval.
+
 ## Baseline, 2026-12-01
 
 - Repository: `hugomenz/menz-elemental-motion`; checkout directory retains the old `menz-material-effects` name.
@@ -15,8 +25,8 @@ Status: working local prototype on a review branch. Visual direction and publica
 ## Implementation checkpoint, 2026-12-01
 
 - `em-vfx-stage` now creates one scoped transparent renderer, with native projected controls above it. `emVfxAnchor` forwards pointer and keyboard activation. The stage measures controls, handles resize/scroll/visibility, and stops continuous rendering for reduced motion. The renderer is lazy-loaded from the Angular demo.
-- Fire: evolving shader flame and smoke, GPU-rendered points for embers and ash, and a localized click burst.
-- Water: impact waves, refracted tile substrate, surface normals/highlights, wetness, meniscus and droplet splash/landing. This is an analytic shader study, not a fluid solver.
+- Fire: evolving shader flame and smoke, GPU-rendered particles for embers and ash, and a localized click burst. The later native-control iteration replaces the original point rendering.
+- Water: impact waves, refracted substrate, surface normals/highlights, wetness, meniscus and droplet splash/landing. This is an analytic shader study, not a fluid solver. The later native-control iteration replaces the original tile look.
 - Light: moving source, distance-dependent illumination on separate receiver proxy surfaces, specular response and click pulse. The native button still fires its Angular handler.
 - The four remaining elements are marked `Later` in the demo. Legacy SVG/CSS exports remain available, but are not used in the GPU study. See [ADR 001](ADR-001-renderer.md) for boundaries.
 - Current Angular build emits a lazy GPU chunk; the library depends on Three.js as a peer. Bundle size is a build statistic, not a runtime performance result.

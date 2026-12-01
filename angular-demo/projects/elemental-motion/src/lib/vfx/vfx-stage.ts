@@ -17,7 +17,7 @@ import type { VfxEngine, VfxTarget, VfxInput } from './vfx-engine';
 
 export type VfxPreset = Extract<ElementalElement, 'fire' | 'water' | 'light'>;
 export type VfxBackend = 'initializing' | 'webgpu' | 'webgl2' | 'static';
-export type VfxTargetKind = 'button' | 'surface';
+export type VfxTargetKind = 'button' | 'checkbox' | 'radio' | 'surface';
 
 /** A scoped GPU canvas. Project native HTML controls into this host. */
 @Component({
@@ -156,7 +156,7 @@ export class EmVfxStageComponent implements AfterViewInit, OnChanges {
       const rect = element.getBoundingClientRect();
       targets.push({ element, kind, x: rect.left - stage.left, y: rect.top - stage.top, width: rect.width, height: rect.height, radius: parseFloat(getComputedStyle(element).borderTopLeftRadius) || 0 });
     }
-    targets.sort((a, b) => a.kind === b.kind ? a.x - b.x : a.kind === 'surface' ? -1 : 1);
+    targets.sort((a, b) => a.kind === b.kind ? 0 : a.kind === 'surface' ? -1 : b.kind === 'surface' ? 1 : 0);
     this.engine.resize(stage.width, stage.height, targets);
   }
 }

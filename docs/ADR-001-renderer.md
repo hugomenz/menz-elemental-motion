@@ -12,10 +12,10 @@ The earlier SVG/CSS experiment did not convey the requested element behavior. Th
 
 ## Scope and limits
 
-- Fire: shader flame and smoke, plus bounded GPU-rendered point embers and ash. Particle positions are simulated on the CPU; this is **not** a GPU particle simulation or physically based combustion.
-- Water: analytic impact waves, normal-driven distortion of an authored tile substrate, highlights, wetness and drops. This is **not** a heightfield fluid solver or arbitrary DOM refraction.
+- Fire: shader flame and smoke, plus bounded GPU-rendered instanced ember and ash quads. Particle positions are simulated on the CPU; this is **not** a GPU particle simulation or physically based combustion.
+- Water: analytic impact waves, moving surface shading, highlights, drips and GPU-rendered splash droplets. This is **not** a heightfield fluid solver or arbitrary DOM refraction.
 - Light: a moving source changes illumination of explicit receiver proxy materials according to position, surface normal and falloff. It does **not** illuminate arbitrary DOM pixels or provide real shadow casting.
-- A stage has one renderer. The current prototype provisions three material receivers because its review scene has two surfaces and one button. This is an API limitation to resolve before broad component adoption.
+- A stage has one renderer. The current prototype provisions four material layers for a button, checkbox and two radio options; a custom surface anchor can occupy one of those layers. The fixed count is an API limitation to resolve before broad component adoption.
 - `prefers-reduced-motion`, a motion input, offscreen and document visibility stop continuous rendering. The native controls remain available if GPU setup fails. Accessibility and performance across devices still need review.
 
 ## Alternatives left for later

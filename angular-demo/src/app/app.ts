@@ -18,9 +18,14 @@ export class App implements OnDestroy {
   readonly motion = signal(true);
   readonly intensity = signal(0.8);
   readonly forceWebGL = signal(false);
+  readonly debug = signal(false);
   readonly activations = signal(0);
+  readonly enabled = signal(false);
+  readonly selection = signal<'a' | 'b'>('a');
   readonly message = signal('');
   readonly recording = signal(false);
+  readonly recordingUrl = signal<string | null>(null);
+  readonly recordingName = signal('');
   readonly preset = computed<VfxPreset | null>(() => {
     const element = this.element();
     return element === 'fire' || element === 'water' || element === 'light' ? element : null;
@@ -32,7 +37,10 @@ export class App implements OnDestroy {
     this.readUrl();
   }
 
-  ngOnDestroy(): void { window.removeEventListener('popstate', this.onHistoryChange); }
+  ngOnDestroy(): void {
+    window.removeEventListener('popstate', this.onHistoryChange);
+    if (this.recordingUrl()) URL.revokeObjectURL(this.recordingUrl()!);
+  }
 
   select(id: ElementalElement): void {
     if (this.element() === id) return;
@@ -59,11 +67,24 @@ export class App implements OnDestroy {
 
   activate(): void {
     this.activations.update((value) => value + 1);
-    this.message.set(`Native button activated ${this.activations()} ${this.activations() === 1 ? 'time' : 'times'}.`);
+    this.message.set(`Button activated ${this.activations()} ${this.activations() === 1 ? 'time' : 'times'}.`);
+  }
+
+  setEnabled(event: Event): void {
+    this.enabled.set((event.target as HTMLInputElement).checked);
+    this.message.set(this.enabled() ? 'Checkbox checked.' : 'Checkbox unchecked.');
+  }
+
+  setSelection(value: 'a' | 'b'): void {
+    this.selection.set(value);
+    this.message.set(`Radio option ${value.toUpperCase()} selected.`);
   }
 
   record(stage: EmVfxStageComponent): void {
     if (this.recording() || stage.backend() === 'static' || stage.backend() === 'initializing') return;
+    if (this.recordingUrl()) URL.revokeObjectURL(this.recordingUrl()!);
+    this.recordingUrl.set(null);
+    const recordedElement = this.element();
     const stream = stage.canvas.nativeElement.captureStream(30);
     const type = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
     const recorder = new MediaRecorder(stream, { mimeType: type });
@@ -72,11 +93,8 @@ export class App implements OnDestroy {
     recorder.addEventListener('stop', () => {
       stream.getTracks().forEach((track) => track.stop());
       const url = URL.createObjectURL(new Blob(chunks, { type }));
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `elemental-${this.element()}-canvas.webm`;
-      link.click();
-      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      this.recordingName.set(`elemental-${recordedElement}-canvas.webm`);
+      this.recordingUrl.set(url);
       this.recording.set(false);
     });
     this.recording.set(true);
@@ -98,6 +116,7 @@ export class App implements OnDestroy {
     const intensity = Number(params.get('intensity'));
     this.intensity.set(params.has('intensity') && Number.isFinite(intensity) ? Math.min(1, Math.max(0, intensity)) : 0.8);
     this.forceWebGL.set(params.get('backend') === 'webgl2');
+    this.debug.set(params.get('debug') === '1');
     this.message.set('');
   }
 
@@ -107,6 +126,7 @@ export class App implements OnDestroy {
     if (!this.motion()) params.set('motion', 'off');
     if (this.intensity() !== 0.8) params.set('intensity', String(this.intensity()));
     if (this.forceWebGL()) params.set('backend', 'webgl2');
+    if (this.debug()) params.set('debug', '1');
     history[replace ? 'replaceState' : 'pushState'](null, '', `${location.pathname}?${params}`);
   }
 }

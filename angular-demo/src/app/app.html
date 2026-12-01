@@ -4,8 +4,8 @@
 </header>
 
 <main class="shell">
-  <h1>GPU effects on native controls</h1>
-  <nav class="element-list" aria-label="Element studies">
+  <h1 class="visually-hidden">Elemental Motion component effects</h1>
+  <nav class="element-list" aria-label="Elements">
     @for (item of elements; track item.id) {
       <button type="button" class="element-choice" [class.is-active]="element() === item.id"
         [attr.aria-pressed]="element() === item.id" (click)="select(item.id)">
@@ -15,36 +15,56 @@
   </nav>
 
   @if (preset(); as active) {
-    <section class="study" [attr.data-effect]="active" aria-label="Interactive VFX study">
-      <div class="study-head"><h2>{{ active }}</h2><span>Local prototype</span></div>
+    <section class="study" [attr.data-effect]="active" aria-label="Interactive element study">
+      <h2 class="study-title">{{ active }}</h2>
       <em-vfx-stage #stage [effect]="active" [motion]="motion()" [intensity]="intensity()" [forceWebGL]="forceWebGL()">
-        @if (active !== 'fire') {
-          <div class="receiver receiver-a" emVfxAnchor="surface" aria-hidden="true"></div>
-          <div class="receiver receiver-b" emVfxAnchor="surface" aria-hidden="true"></div>
-        }
-        <button class="effect-button" emVfxAnchor="button" type="button" (click)="activate()"><span>Activate</span></button>
+        <div class="specimens">
+          <div class="specimen">
+            <span class="specimen-name">Button</span>
+            <button class="effect-button" emVfxAnchor="button" type="button" (click)="activate()">Activate</button>
+          </div>
+          <div class="specimen">
+            <span class="specimen-name">Checkbox</span>
+            <label class="choice"><input class="effect-check" emVfxAnchor="checkbox" type="checkbox"
+              [checked]="enabled()" (change)="setEnabled($event)"><span>Enabled</span></label>
+          </div>
+          <div class="specimen">
+            <fieldset class="radio-options"><legend class="visually-hidden">Radio</legend>
+              <label class="choice"><input class="effect-radio" emVfxAnchor="radio" type="radio" name="choice" value="a"
+                [checked]="selection() === 'a'" (change)="setSelection('a')"><span>A</span></label>
+              <label class="choice"><input class="effect-radio" emVfxAnchor="radio" type="radio" name="choice" value="b"
+                [checked]="selection() === 'b'" (change)="setSelection('b')"><span>B</span></label>
+            </fieldset>
+            <span class="specimen-name">Radio</span>
+          </div>
+        </div>
       </em-vfx-stage>
-      <div class="study-foot">
-        <span role="status" aria-live="polite">{{ message() }}</span>
-        <button type="button" class="record-button" [disabled]="recording() || stage.backend() === 'static' || stage.backend() === 'initializing'" (click)="record(stage)">{{ recording() ? 'Recording…' : 'Record canvas (12s)' }}</button>
-        <button type="button" class="record-button" [disabled]="stage.backend() === 'static' || stage.backend() === 'initializing'" (click)="capture(stage)">Save frame</button>
-        <span class="backend" [attr.title]="stage.error() || null">{{ stage.backend() }}@if (stage.error()) { · GPU unavailable }</span>
-      </div>
+      <span class="visually-hidden" role="status" aria-live="polite">{{ message() }}</span>
+      @if (stage.backend() === 'static') {
+        <p class="runtime-error">The visual effect could not start. The controls still work.</p>
+      }
+      @if (debug()) {
+        <details class="debug-controls"><summary>Capture and renderer</summary>
+          <div class="debug-panel">
+            <button type="button" [disabled]="recording() || stage.backend() === 'static' || stage.backend() === 'initializing'" (click)="record(stage)">{{ recording() ? 'Recording…' : 'Record canvas (12s)' }}</button>
+            @if (recordingUrl(); as url) { <a [href]="url" [attr.download]="recordingName()">Download recording</a> }
+            <button type="button" [disabled]="stage.backend() === 'static' || stage.backend() === 'initializing'" (click)="capture(stage)">Save frame</button>
+            <label>Backend <select [value]="forceWebGL() ? 'webgl2' : 'auto'" (change)="setBackend($event)">
+              <option value="auto">Auto</option><option value="webgl2">Force WebGL2</option>
+            </select></label>
+            <output [attr.title]="stage.error() || null">{{ stage.backend() }}</output>
+          </div>
+        </details>
+      }
     </section>
   } @else {
     <section class="pending-study" aria-label="Unimplemented GPU study">
-      <h2>{{ element() }}</h2><p>The GPU study for this element has not been built yet.</p>
+      <h2>{{ element() }}</h2><p>This element is still in development.</p>
     </section>
   }
 
   <div class="controls">
     <label class="motion-control"><input type="checkbox" [checked]="motion()" (change)="setMotion($event)"> Motion</label>
     <label class="intensity-control">Intensity <input type="range" min="0" max="1" step="0.05" [value]="intensity()" (input)="setIntensity($event)"></label>
-    <details class="debug-controls"><summary>Render settings</summary>
-      <label>Backend <select [value]="forceWebGL() ? 'webgl2' : 'auto'" (change)="setBackend($event)">
-        <option value="auto">Auto</option><option value="webgl2">Force WebGL2</option>
-      </select></label>
-    </details>
   </div>
 </main>
-<footer class="footer">Local GPU study · Visual review pending</footer>
