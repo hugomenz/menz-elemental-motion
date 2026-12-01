@@ -1,79 +1,50 @@
 <header class="topbar">
   <a class="wordmark" href="./">Elemental Motion</a>
-  <div class="topbar-meta">
-    <span>Angular POC</span>
-    <a href="https://github.com/hugomenz/menz-elemental-motion">GitHub <span aria-hidden="true">↗</span></a>
-  </div>
+  <a class="source-link" href="https://github.com/hugomenz/menz-elemental-motion/tree/codex/G-009-elemental-gpu-vfx">Source ↗</a>
 </header>
 
 <main class="shell">
-  <h1 class="visually-hidden">Elemental Motion component preview</h1>
-
-  <nav class="element-grid" aria-label="Elements">
+  <h1>GPU effects on native controls</h1>
+  <nav class="element-list" aria-label="Element studies">
     @for (item of elements; track item.id) {
-      <button type="button" class="element-choice"
-        [class.is-active]="element() === item.id"
-        [attr.aria-pressed]="element() === item.id"
-        [style.--choice-color]="item.color"
-        (click)="select(item.id)">
-        {{ item.name }}
+      <button type="button" class="element-choice" [class.is-active]="element() === item.id"
+        [attr.aria-pressed]="element() === item.id" (click)="select(item.id)">
+        {{ item.name }} @if (!item.ready) { <span class="pending-label">Later</span> }
       </button>
     }
   </nav>
 
-  <section class="preview" aria-label="Angular component preview"
-    [emTheme]="element()" [emEdge]="edge()" [emShadow]="shadow()" [emMotion]="motion()">
-    <em-surface>
-      <div class="preview-stage">
-        <div class="preview-title">
-          <div class="preview-head">{{ selected().motion }}</div>
-          <h2>{{ selected().name }}</h2>
-        </div>
-        <em-scene [element]="element()" />
+  @if (preset(); as active) {
+    <section class="study" [attr.data-effect]="active" aria-label="Interactive VFX study">
+      <div class="study-head"><h2>{{ active }}</h2><span>Local prototype</span></div>
+      <em-vfx-stage #stage [effect]="active" [motion]="motion()" [intensity]="intensity()" [forceWebGL]="forceWebGL()">
+        @if (active !== 'fire') {
+          <div class="receiver receiver-a" emVfxAnchor="surface" aria-hidden="true"></div>
+          <div class="receiver receiver-b" emVfxAnchor="surface" aria-hidden="true"></div>
+        }
+        <button class="effect-button" emVfxAnchor="button" type="button" (click)="activate()"><span>Activate</span></button>
+      </em-vfx-stage>
+      <div class="study-foot">
+        <span role="status" aria-live="polite">{{ message() }}</span>
+        <button type="button" class="record-button" [disabled]="recording() || stage.backend() === 'static' || stage.backend() === 'initializing'" (click)="record(stage)">{{ recording() ? 'Recording…' : 'Record canvas (12s)' }}</button>
+        <button type="button" class="record-button" [disabled]="stage.backend() === 'static' || stage.backend() === 'initializing'" (click)="capture(stage)">Save frame</button>
+        <span class="backend" [attr.title]="stage.error() || null">{{ stage.backend() }}@if (stage.error()) { · GPU unavailable }</span>
       </div>
-      <div class="components">
-        <div class="button-sample">
-          <span class="sample-label">Button</span>
-          <button emButton type="button" [disabled]="state() === 'loading'" (click)="run()">
-            {{ state() === 'loading' ? 'Running…' : 'Run sample' }}
-          </button>
-        </div>
-        <div class="loader-sample">
-          <span class="sample-label">Spinner</span>
-          <em-spinner label="Spinner preview" />
-        </div>
-        <div class="loader-sample">
-          <span class="sample-label">Dots</span>
-          <em-dots label="Dots preview" />
-        </div>
-        <div class="loader-sample bar-sample">
-          <span class="sample-label">Progress</span>
-          <em-progress label="Progress preview" />
-        </div>
-      </div>
-      <div class="status-row">
-        <span class="run-state" [attr.data-state]="state()" role="status" aria-live="polite">{{ stateText() }}</span>
-        <button type="button" class="error-button" (click)="fail()">Show error</button>
-      </div>
-    </em-surface>
-  </section>
+    </section>
+  } @else {
+    <section class="pending-study" aria-label="Unimplemented GPU study">
+      <h2>{{ element() }}</h2><p>The GPU study for this element has not been built yet.</p>
+    </section>
+  }
 
-  <div class="below-preview">
-    <details class="disclosure">
-      <summary>Options</summary>
-      <div class="option-list">
-        <label><input type="checkbox" [checked]="edge()" (change)="setLayer('edge', $event)"> Edge</label>
-        <label><input type="checkbox" [checked]="shadow()" (change)="setLayer('shadow', $event)"> Shadow</label>
-        <label><input type="checkbox" [checked]="motion()" (change)="setLayer('motion', $event)"> Motion</label>
-      </div>
-    </details>
-    <details class="disclosure code-disclosure">
-      <summary>Use in Angular</summary>
-      <pre><code>{{ snippet() }}</code></pre>
-      <button type="button" class="copy-button" (click)="copy()">Copy code</button>
-      <span class="copy-message" role="status" aria-live="polite">{{ copyMessage() }}</span>
+  <div class="controls">
+    <label class="motion-control"><input type="checkbox" [checked]="motion()" (change)="setMotion($event)"> Motion</label>
+    <label class="intensity-control">Intensity <input type="range" min="0" max="1" step="0.05" [value]="intensity()" (input)="setIntensity($event)"></label>
+    <details class="debug-controls"><summary>Render settings</summary>
+      <label>Backend <select [value]="forceWebGL() ? 'webgl2' : 'auto'" (change)="setBackend($event)">
+        <option value="auto">Auto</option><option value="webgl2">Force WebGL2</option>
+      </select></label>
     </details>
   </div>
 </main>
-
-<footer class="footer"><span>Built and testable POC</span><span>Local preview actions only</span></footer>
+<footer class="footer">Local GPU study · Visual review pending</footer>

@@ -53,7 +53,7 @@
                 "input": "public"
               }
             ],
-            "styles": ["projects/elemental-motion/src/lib/effects.css", "src/styles.scss"]
+            "styles": ["src/styles.scss"]
           },
           "configurations": {
             "production": {
