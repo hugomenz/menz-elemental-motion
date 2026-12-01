@@ -5,6 +5,7 @@
   --matter-c: #fffaf0;
   --matter-surface: #171d29;
   --matter-text: #f9f9f4;
+  --matter-radius: 6px;
   --matter-edge: conic-gradient(from 20deg, transparent 0 18%, var(--matter-a) 30%, var(--matter-b) 42%, transparent 55% 78%, var(--matter-c) 92%, transparent);
   --matter-shadow: 0 0 26px rgb(246 202 103 / 20%), 0 16px 48px rgb(4 8 18 / 34%);
   --matter-speed: 4.8s;
@@ -78,7 +79,7 @@
   isolation: isolate;
   overflow: hidden;
   border: 1px solid var(--matter-b);
-  border-radius: 20px;
+  border-radius: var(--matter-radius);
   background: var(--matter-surface);
   box-shadow: var(--matter-shadow);
   color: var(--matter-text);

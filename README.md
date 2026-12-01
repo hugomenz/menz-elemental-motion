@@ -40,6 +40,8 @@ Copy [`src/effects.css`](src/effects.css) into a project, or install a tarball f
 
 Change `data-material` to any of the seven values. Use `data-edge="off"`, `data-shadow="off"`, or `data-motion="off"` to suppress individual effects. The loader styles are `ring`, `dots`, and `bar`; change the suffix on `matter-loader--…`. Keep a text status alongside decorative loaders so assistive technology receives meaningful feedback. A `.matter-surface` needs an inner element, such as the `<span>` above, to sit above its animated edge.
 
+The host can set `--matter-radius` on the `.matter` container to match its component shape (default `6px`).
+
 The effect CSS contains no component state machine, network requests, images, fonts or runtime dependency. Host applications control loading, success and error states. The demo's click sequence exists only to inspect the visuals. Motion stops under `prefers-reduced-motion: reduce` even when `data-motion="on"`.
 
 ## Verify
